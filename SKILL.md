@@ -1,6 +1,6 @@
 ---
 name: pyqpanda3
-description: Use when user asks about pyqpanda3 programming, writing quantum code with pyqpanda3, quantum computing programming (量子计算编程), pyqpanda3开发/编程/使用, quantum circuit development, migrating legacy pyqpanda to pyqpanda3, debugging quantum circuits, using QCloud quantum cloud services (本源量子云/本源量子), implementing quantum machine learning (QSVM, QKmeans, QPCA), working with variational algorithms (QAOA, VQE), or quantum computing concepts (量子, 量子比特, 量子态, 量子算法, 量子门, 量子线路, 叠加态, 纠缠, 量子测量, 量子纠错, 哈密顿量). Triggers on: 量子编程, pyqpanda3, 量子代码, 量子电路, 量子模拟, 本源.
+description: "Use when user asks about pyqpanda3 programming, writing quantum code with pyqpanda3, quantum computing programming (量子计算编程), pyqpanda3开发/编程/使用, quantum circuit development, migrating legacy pyqpanda to pyqpanda3, debugging quantum circuits, using QCloud quantum cloud services (本源量子云/本源量子), implementing quantum machine learning (QSVM, QKmeans, QPCA), working with variational algorithms (QAOA, VQE), or quantum computing concepts (量子, 量子比特, 量子态, 量子算法, 量子门, 量子线路, 叠加态, 纠缠, 量子测量, 量子纠错, 哈密顿量). Triggers on: 量子编程, pyqpanda3, 量子代码, 量子电路, 量子模拟, 本源."
 license: Apache License 2.0
 # keywords: quantum, pyqpanda, pyqpanda3, qaoa, grover, vqe, qsvm, qkmeans, qpca, migration, circuit optimization
 ---
