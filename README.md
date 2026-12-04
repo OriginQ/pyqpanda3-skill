@@ -13,9 +13,9 @@ QPanda3 AI 技能库是一套面向 AI 编码工具的 `pyqpanda3` 专业知识�
 
 ## 从 GitHub 获取
 
-本文使用 `<OWNER>/<REPO>` 表示 GitHub 仓库路径，例如
-`your-org/qpanda3-skill`。正式发布后，建议以 GitHub Release 中的固定版本资产作为
-主要下载来源。
+GitHub 仓库：
+[https://github.com/OriginQ/pyqpanda3-skill](https://github.com/OriginQ/pyqpanda3-skill)。
+建议以 GitHub Release 中的固定版本资产作为主要下载来源。
 
 | Release 资产 | 用途 |
 |--------------|------|
@@ -26,15 +26,15 @@ QPanda3 AI 技能库是一套面向 AI 编码工具的 `pyqpanda3` 专业知识�
 Release 资产的稳定下载地址格式：
 
 ```text
-https://github.com/<OWNER>/<REPO>/releases/latest/download/qpanda3-programming.zip
-https://github.com/<OWNER>/<REPO>/releases/latest/download/prepare_qpanda3_ai_kits.py
-https://github.com/<OWNER>/<REPO>/releases/latest/download/SHA256SUMS
+https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/qpanda3-programming.zip
+https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/prepare_qpanda3_ai_kits.py
+https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/SHA256SUMS
 ```
 
 下载并校验最新版本：
 
 ```bash
-QPANDA3_GITHUB_REPO="OWNER/REPO"
+QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
 QPANDA3_RELEASE_BASE="https://github.com/${QPANDA3_GITHUB_REPO}/releases/latest/download"
 
 curl -fLO "${QPANDA3_RELEASE_BASE}/qpanda3-programming.zip"
@@ -46,9 +46,9 @@ sha256sum -c SHA256SUMS
 也可以克隆仓库后使用其中的最新开发版本：
 
 ```bash
-QPANDA3_GITHUB_REPO="OWNER/REPO"
-git clone "https://github.com/${QPANDA3_GITHUB_REPO}.git" qpanda3-skill
-cd qpanda3-skill
+QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
+git clone "https://github.com/${QPANDA3_GITHUB_REPO}.git" pyqpanda3-skill
+cd pyqpanda3-skill
 ```
 
 生产环境优先使用带版本号的 Release，不建议直接依赖默认分支中的文件。
@@ -137,7 +137,7 @@ python -m pip install -U pyqpanda-alg
    `generate_skill/release_skill/qpanda3-programming.zip`。
 
    ```bash
-   QPANDA3_GITHUB_REPO="OWNER/REPO"
+   QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
    curl -fL -o qpanda3-programming.zip \
      "https://github.com/${QPANDA3_GITHUB_REPO}/releases/latest/download/qpanda3-programming.zip"
    ```
@@ -221,7 +221,7 @@ uv run user_helper_script/prepare_qpanda3_ai_kits.py help
 
 脚本依赖由 `uv run` 根据 PEP 723 元数据自动安装。若需要自定义 MCP 地址或技能包
 下载地址，可在脚本同级目录放置 JSON 配置文件，并通过 `-k config.json` 传入。
-配置格式和更多示例见 [辅助脚本说明](user_helper_script/README.md)。
+配置格式和更多示例见 `user_helper_script/README.md`。
 
 如果希望一键脚本直接从 GitHub Release 安装技能包，可在脚本同级目录创建
 `github-config.json`，将 `skill_url` 指向 GitHub 上的 ZIP：
@@ -237,7 +237,7 @@ uv run user_helper_script/prepare_qpanda3_ai_kits.py help
     }
   },
   "skill_url": [
-    "https://github.com/OWNER/REPO/releases/latest/download/qpanda3-programming.zip"
+    "https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/qpanda3-programming.zip"
   ]
 }
 ```
@@ -249,7 +249,7 @@ uv run ./prepare_qpanda3_ai_kits.py prepare codex -k github-config.json
 
 配置文件会覆盖脚本内置的技能下载列表，因此只会安装 `skill_url` 中列出的技能包。
 配置中含 API Key，请勿提交到 Git；更完整的配置说明见
-[辅助脚本说明](user_helper_script/README.md)。
+`user_helper_script/README.md`。
 
 ### 安装后如何使用
 
@@ -274,38 +274,6 @@ AI 会按需加载技能库中的资源，生成代码、说明版本约束，�
 | 真机任务无法提交 | 使用一键脚本配置 MCP，并确认 API Key 和账户权限有效 |
 | 生成代码使用了旧接口 | 明确要求使用 `pyqpanda3`，并检查技能库版本 |
 | 指定 API 版本不可用 | 核对技能文档中的版本标注，升级或调整 pyqpanda3 版本 |
-
-## 维护者：GitHub 发布清单
-
-每次发布建议创建 GitHub Release，并完成以下事项：
-
-1. 上传 `generate_skill/release_skill/qpanda3-programming.zip`。
-2. 上传 `user_helper_script/prepare_qpanda3_ai_kits.py`。
-3. 为两个文件生成并上传 `SHA256SUMS`：
-
-   ```bash
-   sha256sum qpanda3-programming.zip prepare_qpanda3_ai_kits.py > SHA256SUMS
-   ```
-
-4. 在 Release 说明中标注技能版本、最低 pyqpanda3 版本和主要变更。
-5. 将本文中的 `<OWNER>/<REPO>` 替换为实际 GitHub 仓库路径。
-6. 如需让一键脚本默认从 GitHub 下载，维护者还需同步更新脚本中的
-   `DEFAULT_SKILL_URLS`。
-
-发布前至少验证以下内容：
-
-```bash
-python -m py_compile prepare_qpanda3_ai_kits.py
-uv run prepare_qpanda3_ai_kits.py help
-unzip -t qpanda3-programming.zip
-```
-
-## 相关文档
-
-- [辅助脚本与 MCP 配置说明](user_helper_script/README.md)
-- [QPanda3 技能库使用指南](doc/README_cn.md)
-- [开发文档](DEVELOPMENT.md)
-- [技能生成流水线](generate_skill/README.md)
 
 ## License
 
