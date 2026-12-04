@@ -17,21 +17,23 @@ GitHub 仓库：
 [https://github.com/OriginQ/pyqpanda3-skill](https://github.com/OriginQ/pyqpanda3-skill)。
 建议以 GitHub Release 中的固定版本资产作为主要下载来源。
 
-| Release 资产 | 用途 |
-|--------------|------|
-| `qpanda3-programming.zip` | 完整技能包，可解压到各类 AI 编码工具 |
+GitHub 仓库根目录只包含以下内容：
+
+| 文件或目录 | 用途 |
+|------------|------|
+| `README.md` | 技能库介绍、安装和使用说明 |
 | `prepare_qpanda3_ai_kits.py` | 一键安装脚本，可同时配置技能和 QPanda3 Runtime MCP |
-| `SHA256SUMS` | 发布文件校验值，建议维护者在每次发布时生成并上传 |
+| `qpanda3-programming.zip` | 完整技能包压缩文件 |
+| `qpanda3-programming/` | `qpanda3-programming.zip` 的解压结果，可直接安装 |
 
 Release 资产的稳定下载地址格式：
 
 ```text
 https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/qpanda3-programming.zip
 https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/prepare_qpanda3_ai_kits.py
-https://github.com/OriginQ/pyqpanda3-skill/releases/latest/download/SHA256SUMS
 ```
 
-下载并校验最新版本：
+下载最新版本：
 
 ```bash
 QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
@@ -39,11 +41,9 @@ QPANDA3_RELEASE_BASE="https://github.com/${QPANDA3_GITHUB_REPO}/releases/latest/
 
 curl -fLO "${QPANDA3_RELEASE_BASE}/qpanda3-programming.zip"
 curl -fLO "${QPANDA3_RELEASE_BASE}/prepare_qpanda3_ai_kits.py"
-curl -fLO "${QPANDA3_RELEASE_BASE}/SHA256SUMS"
-sha256sum -c SHA256SUMS
 ```
 
-也可以克隆仓库后使用其中的最新开发版本：
+也可以克隆仓库后直接使用其中已解压的 `qpanda3-programming/`：
 
 ```bash
 QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
@@ -133,8 +133,8 @@ python -m pip install -U pyqpanda-alg
 
 手动安装适合只需要技能知识、暂不需要 MCP 真机服务的用户。
 
-1. 下载技能包。也可以直接使用仓库中的
-   `generate_skill/release_skill/qpanda3-programming.zip`。
+1. 准备技能包。可以直接使用仓库中已经解压的 `qpanda3-programming/`，
+   或下载 `qpanda3-programming.zip` 后自行解压。
 
    ```bash
    QPANDA3_GITHUB_REPO="OriginQ/pyqpanda3-skill"
@@ -148,7 +148,17 @@ python -m pip install -U pyqpanda-alg
    https://show.originqc.com.cn/prod/qcloudai/qpanda3-skill_MCP/qpanda3-programming.zip
    ```
 
-2. 解压到目标工具的技能目录。以 Codex 的用户级安装为例：
+2. 安装到目标工具的技能目录。以 Codex 的用户级安装为例：
+
+   使用已解压目录：
+
+   ```bash
+   mkdir -p ~/.codex/skills
+   cp -R ./qpanda3-programming ~/.codex/skills/
+   test -f ~/.codex/skills/qpanda3-programming/SKILL.md
+   ```
+
+   或解压 ZIP：
 
    ```bash
    mkdir -p ~/.codex/skills/qpanda3-programming
@@ -183,11 +193,11 @@ DeepSeek Harness（dsh）采用插件方式管理技能，建议使用下方的�
 
 ```bash
 # 查看支持的 AI 编码工具
-uv run user_helper_script/prepare_qpanda3_ai_kits.py list
+uv run ./prepare_qpanda3_ai_kits.py list
 
 # 为指定工具安装技能并配置 MCP（用户/全局级别）
 export QPANDA3_API_KEY="YOUR_API_KEY"
-uv run user_helper_script/prepare_qpanda3_ai_kits.py prepare codex -k "$QPANDA3_API_KEY"
+uv run ./prepare_qpanda3_ai_kits.py prepare codex -k "$QPANDA3_API_KEY"
 ```
 
 将 `codex` 替换为 `list` 命令显示的其他工具名，例如 `claude`、`opencode`、
@@ -196,13 +206,13 @@ uv run user_helper_script/prepare_qpanda3_ai_kits.py prepare codex -k "$QPANDA3_
 也可以自动检测本机已安装的工具：
 
 ```bash
-uv run user_helper_script/prepare_qpanda3_ai_kits.py prepare -k "$QPANDA3_API_KEY"
+uv run ./prepare_qpanda3_ai_kits.py prepare -k "$QPANDA3_API_KEY"
 ```
 
 项目级安装：
 
 ```bash
-uv run user_helper_script/prepare_qpanda3_ai_kits.py prepare codex \
+uv run ./prepare_qpanda3_ai_kits.py prepare codex \
   -k "$QPANDA3_API_KEY" -p
 ```
 
@@ -213,18 +223,18 @@ uv run user_helper_script/prepare_qpanda3_ai_kits.py prepare codex \
 
 ```bash
 # 卸载指定工具的 MCP 配置和已安装技能
-uv run user_helper_script/prepare_qpanda3_ai_kits.py uninstall codex
+uv run ./prepare_qpanda3_ai_kits.py uninstall codex
 
 # 查看完整帮助
-uv run user_helper_script/prepare_qpanda3_ai_kits.py help
+uv run ./prepare_qpanda3_ai_kits.py help
 ```
 
 脚本依赖由 `uv run` 根据 PEP 723 元数据自动安装。若需要自定义 MCP 地址或技能包
 下载地址，可在脚本同级目录放置 JSON 配置文件，并通过 `-k config.json` 传入。
-配置格式和更多示例见 `user_helper_script/README.md`。
+配置格式和更多示例可通过 `uv run ./prepare_qpanda3_ai_kits.py help` 查看。
 
-如果希望一键脚本直接从 GitHub Release 安装技能包，可在脚本同级目录创建
-`github-config.json`，将 `skill_url` 指向 GitHub 上的 ZIP：
+如果希望一键脚本直接从 GitHub Release 安装技能包，可在本地脚本目录创建
+`github-config.json`（该文件不提交到 GitHub），将 `skill_url` 指向 GitHub 上的 ZIP：
 
 ```json
 {
@@ -248,8 +258,7 @@ uv run ./prepare_qpanda3_ai_kits.py prepare codex -k github-config.json
 ```
 
 配置文件会覆盖脚本内置的技能下载列表，因此只会安装 `skill_url` 中列出的技能包。
-配置中含 API Key，请勿提交到 Git；更完整的配置说明见
-`user_helper_script/README.md`。
+配置中含 API Key，请勿提交到 Git。
 
 ### 安装后如何使用
 
